@@ -1,0 +1,23 @@
+{
+    admin off
+    servers {
+        timeouts {
+            read_header 10s
+            idle 60s
+        }
+    }
+}
+{$PRISM_DOMAIN} {
+    header -Server
+    encode zstd gzip
+    request_body {
+        max_size 42MB
+    }
+    reverse_proxy web:8080 {
+        header_up X-Prism-IP {remote_host}
+        header_up X-Forwarded-Proto https
+        transport http {
+            response_header_timeout 265s
+        }
+    }
+}

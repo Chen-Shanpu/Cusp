@@ -1,0 +1,10 @@
+*
+!server/
+!server/**
+!public/
+!public/**
+!sample/
+!sample/**
+!THIRD_PARTY.txt
+!LICENSE
+!Dockerfile*

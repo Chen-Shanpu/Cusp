@@ -1,0 +1,809 @@
+.aiWrap {
+  flex-shrink: 0;
+  min-width: 0;
+  z-index: 3;
+}
+.assistant {
+  background: var(--editor);
+  padding: 0 16px 14px;
+}
+.assistantBar {
+  height: 46px;
+  gap: 3px;
+}
+.agent {
+  padding: 5px 4px;
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 560;
+  letter-spacing: -0.3px;
+}
+.agent .codex {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.9;
+}
+.agent .lucide {
+  width: 14px;
+  color: var(--muted);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+.dot.online {
+  background: var(--accent);
+}
+.quick,
+.assistantBar .icon {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 5px 7px;
+  gap: 5px;
+}
+.quick svg,
+.assistantBar .icon svg {
+  width: 14px;
+  height: 14px;
+}
+.assistantBar .icon {
+  margin-left: 2px;
+}
+.composer {
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  padding: 12px 10px 9px 12px;
+  background: var(--card);
+  box-shadow: 0 2px 7px #080b140a;
+  transition: border 0.2s;
+}
+.composer:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--edge));
+}
+.composer textarea {
+  line-height: 23px;
+  padding: 0 3px;
+  border: 0;
+  background: none;
+  font-size: 13.5px;
+  display: block;
+  margin-bottom: 13px;
+  color: var(--text);
+}
+.composer textarea::placeholder {
+  color: var(--muted);
+}
+.composer .row {
+  gap: 7px;
+}
+.composer .row > .icon:first-child {
+  color: var(--normal);
+  margin-left: -4px;
+}
+.composer .row > .icon:first-child svg {
+  width: 19px;
+  height: 19px;
+}
+.composer .send {
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  background: var(--mint);
+  color: var(--on);
+}
+.composer .send:disabled {
+  opacity: 0.8;
+}
+.composer .send svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.25;
+}
+.composer kbd {
+  margin-right: 3px;
+  font-size: 10px;
+  color: var(--dim);
+}
+.attn,
+.attachment {
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--hover);
+  border-radius: 6px;
+  display: inline-block;
+  max-width: 55%;
+  padding: 4px 7px;
+  line-height: 16px;
+}
+.attn svg,
+.attachment svg {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+.attn.selected {
+  color: var(--accent);
+  background: var(--tint);
+}
+.attachment {
+  display: flex;
+  max-width: 90%;
+  margin-bottom: 9px;
+  overflow: hidden;
+}
+.attachment img {
+  height: 35px;
+  border-radius: 4px;
+}
+.assistant.expanded {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  height: min(55vh, 550px);
+  box-shadow: 0 -8px 26px #00000008;
+}
+.assistant.expanded.tall {
+  height: calc(100dvh - 200px);
+}
+.expanded .assistantBar {
+  flex-shrink: 0;
+}
+.chat {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 6px 9px;
+  word-break: break-word;
+  line-height: 1.65;
+}
+.chatInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--muted);
+  padding: 16px 14px;
+  text-align: center;
+}
+.chatInfo svg {
+  width: 26px;
+  height: 26px;
+  margin: 0 0 9px;
+}
+.chatInfo strong {
+  font-size: 14px;
+  color: var(--text);
+}
+.chatInfo p {
+  max-width: 380px;
+  font-size: 12.5px;
+}
+.chat article {
+  margin: 11px 0 15px;
+}
+.chat article.user {
+  margin-left: auto;
+  max-width: 86%;
+  width: fit-content;
+  background: var(--control);
+  border-radius: 13px;
+  padding: 8px 13px;
+  white-space: pre-wrap;
+}
+article.assistant {
+  padding: 0;
+  line-height: 1.65;
+}
+article.assistant .row {
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 550;
+}
+article.assistant p {
+  color: var(--normal);
+}
+article.assistant button {
+  font-size: 12px;
+  padding: 4px 6px;
+}
+article.assistant a {
+  color: var(--accent);
+}
+article.assistant.problem p {
+  color: var(--bad);
+}
+article.assistant code,
+.logbody pre {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+article.assistant code {
+  background: var(--hover);
+  border-radius: 5px;
+  padding: 1px 3px;
+}
+article.assistant pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.patch {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--rail);
+  padding: 6px;
+  margin: 8px 0;
+}
+.patch > .row > button:first-child {
+  min-width: 0;
+  overflow: hidden;
+  flex: 1;
+  justify-content: flex-start;
+}
+.patch pre {
+  font-family: var(--mono);
+  line-height: 1.7;
+  font-size: 12.5px;
+  margin: 6px;
+  user-select: text;
+}
+.patch del {
+  background: #d56d6928;
+  color: var(--bad);
+}
+.patch ins {
+  color: var(--accent);
+  background: var(--tint);
+  text-decoration: none;
+}
+.chat {
+  position: relative;
+}
+.compare pre {
+  padding: 6px 9px;
+  border-radius: 4px;
+  position: relative;
+  padding-left: 25px;
+}
+.compare pre::before {
+  content: '−';
+  position: absolute;
+  left: 8px;
+  color: var(--bad);
+  font-weight: 600;
+}
+.compare .oldText {
+  background: #e657570c;
+}
+.compare .newText {
+  background: #38b8970d;
+}
+.compare .newText::before {
+  content: '+';
+  color: var(--accent);
+}
+.compare del {
+  text-decoration: none;
+}
+.thinking {
+  color: var(--muted);
+  gap: 8px;
+  font-size: 12px;
+}
+.pdfbar {
+  padding: 0 11px;
+  gap: 3px;
+}
+.pdfbar .icon,
+.pdfbar .zoom {
+  color: var(--normal);
+}
+.pdfbar .pdfname {
+  display: flex;
+  gap: 7px;
+  padding: 6px;
+  color: var(--normal);
+  font-weight: 520;
+}
+.pdfnav {
+  gap: 3px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.pdfnav input {
+  padding: 3px 2px;
+  text-align: center;
+  border-radius: 5px;
+  background: var(--control);
+  border: 1px solid var(--line);
+  width: 30px;
+  color: var(--normal);
+}
+.pdfnav input:focus {
+  border-color: var(--accent);
+}
+.pdfnav span {
+  margin: 0 3px;
+}
+.pdfnav .zoom {
+  min-width: 41px;
+  padding: 5px 2px;
+}
+.pages {
+  position: relative;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 17px 0 10px;
+  overflow-anchor: none;
+}
+.pdfPage {
+  position: relative;
+  background: #fff;
+  margin: 0 auto 16px;
+  box-shadow:
+    0 2px 6px #0002,
+    0 0 0 1px #0001;
+}
+.surface,
+.pdfPage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  text-align: initial;
+  line-height: 1;
+  transform-origin: 0 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  color-scheme: light;
+  forced-color-adjust: none;
+}
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent {
+  display: contents;
+}
+.textLayer ::selection {
+  color: transparent;
+  background: color-mix(in srgb, var(--ink) 26%, transparent);
+}
+.hilite {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  height: 18px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  border-left: 3px solid var(--ink);
+  pointer-events: none;
+  animation: flash 3s forwards;
+}
+@keyframes flash {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.empty,
+.fatal {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 17px;
+  color: var(--muted);
+}
+.sourcePane .empty {
+  flex: 1;
+}
+.empty img {
+  max-height: 60%;
+  max-width: 90%;
+}
+.empty > svg {
+  height: 36px;
+  width: 36px;
+  stroke-width: 1.25;
+}
+.empty button {
+  padding: 9px 13px;
+}
+.logs {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  z-index: 4;
+  background: var(--surface);
+  border-top: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  max-height: 55%;
+  padding: 6px 12px 10px;
+  box-shadow: 0 -4px 10px #0001;
+}
+.logs > .row {
+  padding: 4px;
+}
+.logbody {
+  overflow: auto;
+  padding: 5px;
+}
+.logbody pre {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.logbody button {
+  display: flex;
+  flex-direction: column;
+  white-space: normal;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.55;
+  width: 100%;
+  background: var(--hover);
+  margin-bottom: 5px;
+}
+.logbody button span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.bottom {
+  height: 29px;
+  background: var(--top);
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  padding: 0 12px;
+  color: var(--muted);
+  gap: 13px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.bottom button {
+  padding: 4px;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.bottom i {
+  height: 12px;
+  margin: 0;
+}
+.bottom svg {
+  width: 14px;
+  height: 14px;
+}
+.bottom .lucide-triangle-alert {
+  margin-left: 9px;
+}
+dialog {
+  color: var(--normal);
+  width: 448px;
+  background: var(--card);
+  max-width: 92vw;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 0;
+  box-shadow: 0 20px 64px var(--shadow);
+  outline: none;
+  max-height: 88vh;
+}
+dialog.wide {
+  width: 630px;
+}
+dialog::backdrop {
+  background: #06091377;
+  backdrop-filter: blur(3px);
+}
+dialog section {
+  padding: 21px 24px;
+}
+.dialogHead {
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+dialog label {
+  display: block;
+  font-size: 13px;
+  margin: 15px 0;
+}
+dialog label input,
+dialog label select {
+  margin-top: 7px;
+}
+dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  padding-top: 8px;
+}
+dialog footer button {
+  padding: 9px 16px;
+}
+dialog form.row {
+  gap: 10px;
+}
+dialog .choices {
+  display: flex;
+  gap: 11px;
+  margin: 8px 0 18px;
+}
+.choices button {
+  background: var(--editor);
+  padding: 19px 7px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+}
+.choices button:hover {
+  border-color: var(--dim);
+}
+.choices button.picked {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.choices button svg {
+  width: 22px;
+  height: 22px;
+}
+.settings label,
+.checkrow,
+.shortcuts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  font-weight: 430;
+}
+.settings label {
+  margin: 13px 0;
+}
+.settings select {
+  width: 60%;
+  margin: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: 6px;
+  font-size: 12px;
+}
+.settings .checkrow {
+  width: 100%;
+  padding: 6px 0;
+  margin: 4px 0;
+  justify-content: space-between;
+}
+.switch {
+  display: block;
+  width: 29px;
+  height: 17px;
+  background: var(--edge);
+  position: relative;
+  border-radius: 11px;
+}
+.switch:after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 11px;
+  height: 11px;
+  background: white;
+  border-radius: 100%;
+}
+.switch.on {
+  background: var(--accent);
+}
+.switch.on:after {
+  left: 15px;
+  background: var(--top);
+}
+.settings p,
+.shortcuts {
+  font-size: 12px;
+  color: var(--muted);
+}
+.settings .path {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.shortcuts > div {
+  padding: 4px 0;
+}
+.version {
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+  gap: 8px;
+}
+.version > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.version strong {
+  font-weight: 530;
+}
+.toast {
+  position: fixed;
+  z-index: 80;
+  background: var(--control);
+  box-shadow: 0 4px 24px var(--shadow);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 12px 20px;
+  bottom: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text);
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+.sourcePane,
+.previewPane {
+  container-type: inline-size;
+}
+@container (max-width:475px) {
+  .quick:nth-last-of-type(3) {
+    display: none;
+  }
+  .pdfbar .pdfname span {
+    display: none;
+  }
+  .pdfbar {
+    padding: 0 4px;
+  }
+  .pdfnav {
+    gap: 0;
+  }
+  .bar .icon {
+    width: 26px;
+  }
+  .codeTools {
+    gap: 0;
+  }
+}
+@container (max-width:380px) {
+  .pdfbar .pdfname,
+  .pdfnav .icon:last-child,
+  .quick,
+  .codeTools > .icon:nth-child(2),
+  .codeTools i,
+  .composer kbd {
+    display: none;
+  }
+  .assistant {
+    padding: 0 8px 9px;
+  }
+  .pdfnav .icon,
+  .pdfbar .icon {
+    width: 22px;
+  }
+  .pdfnav input {
+    width: 24px;
+  }
+  .code .cm-lineNumbers .cm-gutterElement {
+    min-width: 31px;
+    padding: 0 4px;
+  }
+  .code .cm-line {
+    padding-left: 5px;
+  }
+}
+@media (max-width: 990px) {
+  .sideWrap {
+    position: absolute;
+    inset: 0 auto 0 0;
+    box-shadow: 6px 0 18px var(--shadow);
+  }
+  .saved {
+    display: none;
+  }
+  header {
+    padding: 0 10px;
+    gap: 2px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand img {
+    width: 27px;
+  }
+  header > i {
+    margin: 0 4px;
+  }
+  .build {
+    margin-left: 3px;
+  }
+}
+@media (max-width: 760px) {
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .projectMenu > button {
+    max-width: 30vw;
+    font-size: 13px;
+  }
+  .export span,
+  header > i,
+  .bottom > span:nth-child(4) {
+    display: none;
+  }
+  header > .icon {
+    width: 28px;
+  }
+  header > .pop > .export {
+    padding: 5px;
+  }
+  .build > button {
+    padding: 0 10px;
+  }
+  .bottom {
+    gap: 6px;
+  }
+}
+@media (max-width: 600px) {
+  .split .sourcePane {
+    width: 100%;
+  }
+  .split .previewPane,
+  .divider,
+  .build > button svg,
+  header > .icon:nth-child(6),
+  .bottom > button:first-child,
+  .bottom > i {
+    display: none;
+  }
+  .brand {
+    margin: 0;
+  }
+  .projectMenu > button {
+    max-width: 30vw;
+    padding: 4px;
+  }
+  .projectMenu .menu {
+    left: -26px;
+  }
+  .bottom {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+  .bottom button {
+    font-size: 11px;
+  }
+  .build > .pop > button {
+    padding: 0 6px;
+  }
+}

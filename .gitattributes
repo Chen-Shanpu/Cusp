@@ -1,0 +1,18 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.mjs text eol=lf
+*.jsx text eol=lf
+*.wasm binary
+*.woff2 binary
+*.woff binary
+*.webp binary
+*.ico binary
+*.exe binary
+*.dll binary
+*.ttf binary
+*.pfb binary
+*.bcmap binary
+*.png binary
+public/** linguist-generated=true
+server/sample.json linguist-generated=true

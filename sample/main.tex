@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, booktabs, tikz}
+\usepackage[margin=1in]{geometry}
+\input{layout}
+
+\title{The Geometry of Light}
+\author{Elena Chen}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How wide is the spectrum cast by a glass prism?
+We trace a narrow beam of white light through fused
+silica and find a spread of nearly 22\,mm on a
+screen one metre away. Equal steps in wavelength
+occupy more space at the violet end of the spectrum.
+\end{abstract}
+
+\section{Refraction at two faces}
+
+A ray bends toward the normal as it enters glass
+and away as it leaves. The two faces of a prism
+meet at an angle $A$, so the turns add. In air,
+Snell's law gives
+\begin{equation}
+  \sin i = n(\lambda)\sin r_1, \qquad
+  \sin e = n(\lambda)\sin r_2 .
+  \label{eq:snell}
+\end{equation}
+Here $i$ and $e$ are the external angles of incidence
+and emergence. The internal angles $r_1$ and $r_2$
+sum to $A$. We measure each angle from the normal
+to its own face.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/prism}
+  \caption{Dispersion of white light in a prism.
+    The colour separation is exaggerated.}
+  \label{fig:prism}
+\end{figure}
+
+\section{Minimum deviation}
+
+Rotate the prism slowly and watch a single colour
+on the screen. Its spot moves, pauses and reverses
+direction. At that turning point the ray follows
+a symmetric path through the glass~\cite{hecht}.
+Since $r_1=r_2=A/2$ and $i=e$, the total deviation
+$\delta=i+e-A$ reaches its minimum at
+\begin{equation}
+  \delta_{\min}(\lambda)
+    = 2\arcsin\!\left[n(\lambda)\sin\frac{A}{2}\right]
+      - A .
+  \label{eq:minimum}
+\end{equation}
+The index of fused silica is higher for violet light
+than for red light. Violet therefore bends farther
+toward the base of the prism (Figure~\ref{fig:prism}).
+
+\input{dispersion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,67 @@
+\clearpage
+\section{A fixed prism}
+
+Each wavelength reaches minimum deviation at a
+slightly different orientation of the prism.
+To predict the full spectrum in one exposure, we
+hold the prism fixed. We take $A=60^\circ$ and
+adjust the prism for minimum deviation of green
+light at $\lambda_0=550\,\mathrm{nm}$. From
+Equation~\eqref{eq:minimum}, the incidence angle is
+\begin{equation}
+  i_0 = \frac{A+\delta_{\min}(\lambda_0)}{2}
+      \simeq 46.883^\circ .
+\end{equation}
+For each wavelength, we solve the first relation
+in Equation~\eqref{eq:snell} for $r_1$. Substituting
+$r_2=A-r_1$ into the second relation gives the
+deviation at this fixed angle of incidence,
+\begin{equation}
+  \delta(\lambda) = i_0 - A
+    + \arcsin\!\left[
+      n(\lambda)\sin\!\left(
+        A-\arcsin\frac{\sin i_0}{n(\lambda)}
+      \right)\right] .
+\end{equation}
+Table~\ref{tab:spectrum} uses the dispersion formula
+of Malitson~\cite{malitson} for fused silica at
+$20\,^\circ\mathrm{C}$. We take the index of air
+to be unity.
+
+\begin{table}[ht]
+  \centering
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{rrrr}
+    \toprule
+    $\lambda$ (nm) & $n(\lambda)$ &
+    $\delta$ (degrees) & $x$ (mm) \\
+    \midrule
+    400 & 1.47012 & 34.627 & $+15.04$ \\
+    450 & 1.46557 & 34.241 & $+8.31$ \\
+    500 & 1.46233 & 33.968 & $+3.54$ \\
+    550 & 1.45991 & 33.765 & $0.00$ \\
+    600 & 1.45804 & 33.608 & $-2.74$ \\
+    650 & 1.45653 & 33.483 & $-4.93$ \\
+    700 & 1.45529 & 33.379 & $-6.74$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Predicted ray positions relative to the
+    green reference spot.}
+  \label{tab:spectrum}
+\end{table}
+
+\section{Spacing on the screen}
+
+Place a screen perpendicular to the green ray at
+a distance $L=1\,\mathrm{m}$ from the exit face.
+Neglecting the small separation of the exit points,
+the displacement from the green spot is
+\begin{equation}
+  x(\lambda)=L\tan\!\big[
+    \delta(\lambda)-\delta(\lambda_0)\big] .
+\end{equation}
+The interval from 400 to 450\,nm spans 6.73\,mm,
+while the interval from 650 to 700\,nm spans only
+1.81\,mm. A ruler marked in equal wavelength steps
+would need ticks almost four times as far apart at
+the violet end as at the red end.

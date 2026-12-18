@@ -1,0 +1,55 @@
+.providerBox {
+  min-width: 0;
+}
+.providerBox > label,
+.providerBox .providerKey {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.providerBox > label select,
+.providerBox > label input {
+  width: 67%;
+  margin: 0;
+  padding: 7px 9px;
+}
+.providerBox .providerKey {
+  margin-bottom: 6px;
+  min-height: 26px;
+}
+.providerBox .providerKey label {
+  margin: 0;
+}
+.providerKey button {
+  padding: 3px 5px;
+  font-size: 12px;
+}
+.providerBox p {
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.providerBox p svg.lucide {
+  color: var(--accent);
+  margin-right: 5px;
+  vertical-align: -4px;
+}
+.providerBox p b {
+  font-weight: 500;
+  color: var(--normal);
+}
+.providerActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+.providerActions button {
+  padding: 8px 12px;
+}
+.providerActions button:first-child {
+  border: 1px solid var(--edge);
+}

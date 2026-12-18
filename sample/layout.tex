@@ -1,0 +1,19 @@
+% A compact title block for short research notes.
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\fontsize{29}{33}\selectfont\@title\par}
+    \vspace{10pt}
+    {\large\@author\quad$\cdot$\quad\@date\par}
+  \end{center}
+  \vspace{5pt}}
+\makeatother
+
+\renewenvironment{abstract}
+  {\begin{quote}\small\textbf{Abstract.}\enspace}
+  {\end{quote}}
+
+\setlength{\parindent}{1.3em}
+\setlength{\intextsep}{18pt}
+\setlength{\abovecaptionskip}{9pt}
+\linespread{1.06}

@@ -1,0 +1,162 @@
+.access {
+  width: 100%;
+  max-width: 356px;
+}
+.access h1 {
+  font-size: 29px;
+  font-weight: 580;
+  letter-spacing: -0.55px;
+  margin: 0 0 12px;
+}
+.access p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 31px;
+}
+.access label,
+.security label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--normal);
+  margin: 0 0 19px;
+}
+.access .pw label,
+.security .pw label {
+  margin: 0 0 8px;
+}
+.access input,
+.security input {
+  margin-top: 8px;
+  height: 43px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 0 13px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.access input:focus,
+.security input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.access input::placeholder {
+  font-size: 13px;
+}
+.pw > div {
+  position: relative;
+  margin: 0 0 20px;
+}
+.pw input {
+  margin: 0;
+  padding-right: 39px;
+}
+.pw .icon {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+}
+.accessButton {
+  height: 44px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 14px;
+  margin-top: 9px;
+}
+.accessButton svg {
+  margin-left: 4px;
+}
+.authLinks {
+  display: flex;
+  align-items: center;
+  margin: 10px -9px 0;
+  justify-content: space-between;
+}
+.authLinks button,
+.deployment {
+  font-size: 12px;
+  color: var(--muted);
+}
+.authLinks button:hover {
+  color: var(--accent);
+}
+.deployment {
+  margin-top: 28px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--dim);
+}
+.deployment svg {
+  width: 14px;
+}
+.avatar {
+  margin-left: 9px;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--accent);
+}
+.accountMenu .menu {
+  min-width: 218px;
+}
+.accountMenu h5 {
+  overflow-wrap: anywhere;
+  max-width: 260px;
+  font-size: 12px;
+  font-weight: 450;
+}
+.member {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.member span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.member small {
+  color: var(--muted);
+}
+.invite {
+  background: var(--tint);
+  padding: 12px;
+  border-radius: 9px;
+  margin: 15px 0;
+}
+.invite input {
+  margin: 10px 0;
+  font-size: 12px;
+}
+.invite small {
+  color: var(--muted);
+}
+.lock {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+@media (max-width: 860px) {
+  .accountMenu .avatar {
+    margin-left: 4px;
+    width: 27px;
+    height: 27px;
+  }
+}
+@media (max-width: 600px) {
+  .accountMenu > .avatar {
+    margin-left: 1px;
+  }
+  .projectMenu > button {
+    max-width: 24vw;
+  }
+  header {
+    padding: 0 6px;
+  }
+}

@@ -1,0 +1,46 @@
+% Cross-section of an equilateral glass prism.
+% Separation has been enlarged for the diagram.
+\begin{tikzpicture}[scale=1.04, line join=round, line cap=round]
+  \definecolor{ink}{HTML}{283744}
+  \definecolor{glass}{HTML}{DCEAF5}
+  \color{ink}
+  \coordinate (apex) at (0,4.59);
+  \coordinate (left) at (-2.65,0);
+  \coordinate (right) at (2.65,0);
+  \coordinate (entry) at (-1.23,2.46);
+
+  \shade[top color=glass!15,bottom color=glass]
+    (apex) -- (left) -- (right) -- cycle;
+  \draw[line width=1.05pt]
+    (apex) -- (left) -- (right) -- cycle;
+  \draw (apex) ++(-120:0.63)
+    arc[start angle=-120,end angle=-60,radius=0.63];
+  \node at (0,3.65) {$A$};
+  \node at (0,0.62) {$n(\lambda)$};
+
+  % Surface normals and the incident beam.
+  \draw[dashed,ink!45] (entry) ++(150:1.3)
+    -- ++(-30:2.6);
+  \draw[dashed,ink!45] (1.23,2.46) ++(30:1.3)
+    -- ++(210:2.6);
+  \draw[line width=1.2pt] (-7,0.71) -- (entry);
+  \fill[shift={(-4.18,1.565)},rotate=16.88]
+    (0.18,0) -- (-0.16,0.10) -- (-0.16,-0.10) -- cycle;
+  \node[above,rotate=16.88] at (-5.54,1.28)
+    {\itshape White light};
+
+  % Exit points shift along the sloping right face.
+  \foreach \k/\hex in {
+    0/EF3949, 1/F98020, 2/EFB400, 3/23B46E,
+    4/00AACA, 5/3470EF, 6/843CEA} {
+    \definecolor{beam}{HTML}{\hex}
+    \coordinate (exit) at
+      ({1.23+0.052*(\k-3)},{2.46-0.09*(\k-3)});
+    \draw[beam,line width=1.15pt]
+      (entry) -- (exit);
+    \draw[beam,line width=1.95pt]
+      (exit) -- (6.18,{2.59-0.42*\k});
+  }
+  \node[right] at (6.26,2.59) {\itshape Red};
+  \node[right] at (6.26,0.07) {\itshape Violet};
+\end{tikzpicture}

@@ -1,0 +1,39 @@
+{
+  "name": "cusp-web",
+  "private": true,
+  "version": "2.1.0",
+  "license": "MIT",
+  "description": "A LaTeX writing workspace for Windows and self-hosted teams.",
+  "repository": { "type": "git", "url": "https://github.com/Chen-Shanpu/Cusp.git" },
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node build.mjs",
+    "start": "node server/main.mjs",
+    "dev": "node build.mjs && node server/main.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6",
+    "@codemirror/commands": "^6",
+    "@codemirror/language": "^6",
+    "@codemirror/legacy-modes": "^6",
+    "@codemirror/lint": "^6",
+    "@codemirror/search": "^6",
+    "@codemirror/state": "^6",
+    "@codemirror/view": "^6",
+    "@lezer/highlight": "^1",
+    "@fontsource-variable/jetbrains-mono": "^5",
+    "@fontsource-variable/inter": "^5",
+    "diff": "^8",
+    "fflate": "^0.8.2",
+    "lucide-react": "^0.552.0",
+    "pdfjs-dist": "^5.4.624",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-markdown": "^10",
+    "katex": "^0.16.27"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.11"
+  }
+}

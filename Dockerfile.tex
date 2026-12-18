@@ -1,0 +1,23 @@
+ARG NODE_IMAGE=node:22-bookworm-slim
+FROM ${NODE_IMAGE}
+
+# Debian TeX Live. No downloads or package installation at compilation time.
+RUN --mount=type=cache,id=prism-tex-archives-v2,target=/var/cache/apt/archives,sharing=locked \
+    rm -f /etc/apt/apt.conf.d/docker-clean && \
+    apt-get -o Acquire::Retries=4 update && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=180 install -y --no-install-recommends \
+      texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-science \
+      texlive-pictures texlive-lang-chinese texlive-bibtex-extra biber \
+    && rm -rf /var/lib/apt/lists/* \
+    && kpsewhich ctexart.cls && kpsewhich tikz.sty && kpsewhich -engine=xetex xelatex.fmt \
+    && command -v xelatex && command -v pdflatex && command -v bibtex && command -v biber
+
+WORKDIR /opt/prism
+COPY LICENSE ./
+COPY server/compiler.mjs server/isolated.mjs server/worker.mjs ./server/
+RUN mkdir -p /ipc && chmod 755 /ipc
+# Only the socket supervisor uses root. Each compile process and every child
+# run as a fresh, unprivileged numeric uid/gid with an empty home on tmpfs.
+USER 0:1000
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
+  CMD ["node", "/opt/prism/server/worker.mjs", "--healthcheck"]
+CMD ["node", "/opt/prism/server/worker.mjs"]
