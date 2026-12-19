@@ -1,8 +1,8 @@
-# Cusp 2.1.0 · 服务器部署
+# Cusp 2.2.0 · 服务器部署
 
 这套配置适合小团队邀请制使用。每个账号有独立的项目和模型设置。一次只运行一个 Web 实例和一个 TeX 服务。请使用专用域名的根路径，例如 `https://papers.example.org/`。下文把 `papers.example.org` 换成你的域名。
 
-**已有 Prism Web 2.0 站点请直接看第 2 节的升级步骤。** Cusp 沿用 `PRISM_*` 配置、默认 Compose 项目名 `prismweb`、镜像标签和数据卷。不要在同一台主机上用相同配置另建一套站点。
+**已有 Cusp 2.1 或 Prism Web 2.0 站点请直接看第 2 节的升级步骤。** Cusp 沿用 `PRISM_*` 配置、默认 Compose 项目名 `prismweb`、镜像标签和数据卷。不要在同一台主机上用相同配置另建一套站点。
 
 ## 1　准备主机
 
@@ -14,11 +14,11 @@
 
 ## 2　安装或升级
 
-从可信来源取得 `Cusp-2.1.0.zip` 与 `Cusp-SHA256.txt`，放到服务器同一目录。服务器只需校验源码包，Windows 桌面程序 `Cusp.exe` 不参与部署。确认该目录下没有同名的 `Cusp` 文件夹，校验成功后再解压。
+从可信来源取得 `Cusp-2.2.0.zip` 与 `Cusp-SHA256.txt`，放到服务器同一目录。服务器只需校验源码包，Windows 桌面程序 `Cusp.exe` 不参与部署。确认该目录下没有同名的 `Cusp` 文件夹，校验成功后再解压。
 
 ```sh
-grep -E ' [* ]Cusp-2\.1\.0\.zip$' Cusp-SHA256.txt | sha256sum -c - &&
-  unzip -q Cusp-2.1.0.zip
+grep -E ' [* ]Cusp-2\.2\.0\.zip$' Cusp-SHA256.txt | sha256sum -c - &&
+  unzip -q Cusp-2.2.0.zip
 ```
 
 ### 首次安装
@@ -118,6 +118,8 @@ PRISM_CUSTOM_MODEL=your-model-id
 
 程序会追加 `/chat/completions`。网关需要支持 Bearer 鉴权、JSON 对象响应和非流式 Chat Completions。地址须为可信的 HTTPS 服务，不能含凭据、查询参数或片段。普通成员不能修改服务器的目标地址。变更网关后需要重新确认设置。服务商能力和模型 ID 可能随时间变化，可参考 [OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs)、[DeepSeek](https://api-docs.deepseek.com/guides/json_mode)、[Claude](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) 和 [Gemini](https://aistudio.google.com/api-reference/generate-content/generate-content) 的接口说明。
 
+如需为团队启用通用网页搜索，可在 `private/ai.env` 添加 `PRISM_TAVILY_API_KEY`。密钥由站点共享，可能产生费用。未配置时网页检索范围为维基百科和维基数据。服务端不会调用成员电脑上的 Codex。论文和网页检索需要 Web 容器能出站访问 `api.crossref.org`、`www.ebi.ac.uk`、`api.datacite.org`、`api.wikimedia.org`、`www.wikidata.org` 和可选的 `api.tavily.com`。TeX 容器仍保持断网。
+
 更改配置后通知成员先保存，再执行以下命令，并重新验证连接。
 
 ```sh
@@ -127,7 +129,7 @@ docker compose up -d --no-build --force-recreate --wait --wait-timeout 300 web
 curl -fsS https://papers.example.org/ready
 ```
 
-个人密钥经加密保存，运行时会在服务器解密。数据库中的论文和对话可由主机管理员读取，请采用磁盘加密、最小权限和异地备份。AI 可能收到文稿、历史消息、日志或图片，文献检索将关键词发往 Crossref。向团队说明数据去向、保留期限和费用规则，再邀请成员。详见 [使用说明](GUIDE.md)。
+个人密钥经加密保存，运行时会在服务器解密。数据库中的论文和对话可由主机管理员读取，请采用磁盘加密、最小权限和异地备份。AI 可能收到文稿、历史消息、日志或图片，检索关键词会发往相应的学术索引或搜索服务。向团队说明数据去向、保留期限和费用规则，再邀请成员。详见 [使用说明](GUIDE.md)。
 
 ## 5　上线验收与维护
 

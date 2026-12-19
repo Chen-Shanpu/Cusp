@@ -1,4 +1,4 @@
-# Cusp 2.1.0 · Windows 桌面版
+# Cusp 2.2.0 · Windows 桌面版
 
 使用成品时双击 `Cusp.exe` 即可。首次启动会把内置组件校验并解压到当前用户的应用数据目录。无需管理员权限。应用内置 Node.js，桌面窗口使用系统安装的 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。缺少运行时时，程序会用默认浏览器打开工作台，此时请保留启动窗口。
 
@@ -36,10 +36,10 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Cusp.exe
 
 构建脚本会检查固定版本依赖及许可文本的 SHA-256，编译桌面宿主，将 Web 应用、依赖和第三方声明合并进一个 Windows x64 可执行文件。升级依赖时应从官方来源重新核验签名和哈希，更新 `package.py` 中的清单并复测。构建过程不包含应用代码签名。请勿把测试目录、用户数据库、私钥或调试配置打进发行包。
 
-若本机已安装 Python Playwright、WebView2、MiKTeX 并登录 Codex CLI，可额外执行 `python -u testexe.py`。测试在单独的 `qa-*` 目录运行，使用临时账号，检查登录、独立窗口、PDF、保存和重启。支持读取 Windows 标题栏颜色的系统会额外检查颜色联动。测试截图与数据保存在该测试目录下。
+若本机已安装 Python Playwright、WebView2、MiKTeX 并登录 Codex CLI，可额外执行 `python -u testexe.py`。测试在单独的 `qa-*` 目录运行，使用临时账号，检查登录、独立窗口、引用体检、PDF、保存和重启。测试前设置环境变量 `CUSP_TEST_RESEARCH=1` 还会用公开 arXiv 编号实测检索、Codex 生成和 BibTeX 导入，消耗模型额度。支持读取 Windows 标题栏颜色的系统会额外检查颜色联动。测试截图与数据保存在该测试目录下。
 
 ## 窗口主题与许可
 
 页面的 `<html>` 使用 `data-mode="light"` 或 `data-mode="dark"` 设置明暗，使用 `data-chrome="#RRGGBB"` 指定标题栏颜色。宿主仅接收当前本机站点发来的规定格式配色消息，未向网页开放本机对象。Windows 不支持单独指定标题栏颜色时，由系统决定显示效果。
 
-发行包内保留 Node.js 的 `Node-LICENSE.txt`、WebView2 的 `WebView2-LICENSE.txt` 和 `WebView2-NOTICE.txt`，以及 Web 依赖声明 `THIRD_PARTY.txt`。首次运行后可在 `%LOCALAPPDATA%\PrismWeb\runtime\2.1.0-*` 查看。分发时请一并保留相应声明。
+发行包内保留 Node.js 的 `Node-LICENSE.txt`、WebView2 的 `WebView2-LICENSE.txt` 和 `WebView2-NOTICE.txt`，以及 Web 依赖声明 `THIRD_PARTY.txt`。首次运行后可在 `%LOCALAPPDATA%\PrismWeb\runtime\2.2.0-*` 查看。分发时请一并保留相应声明。

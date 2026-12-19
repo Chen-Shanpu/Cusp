@@ -15,15 +15,23 @@ import {
   Trash2,
   FileText,
   ScanLine,
-  SpellCheck,
-  MessagesSquare,
+  Globe2,
+  Workflow,
   Expand,
   Shrink,
-  Sparkles,
   Lightbulb,
   SlidersHorizontal,
 } from 'lucide-react'
 import Markdown from 'react-markdown'
+import {
+  WorkflowPicker,
+  Sources,
+  SaveReport,
+  SourceLink,
+  sourceNumbers,
+  validReport,
+  workflows,
+} from './Workflows'
 import { diffWordsWithSpace } from 'diff'
 import { api, basename } from './project'
 import { Icon, Prompt, Copied } from './ui'
@@ -109,12 +117,15 @@ export default function Assistant({
   jump,
   log,
   library,
+  pausePreview,
 }) {
   const [question, setQ] = useState(''),
     [busy, setBusy] = useState(false),
     [open, expand] = useState(false),
     [large, enlarge] = useState(false),
     [image, setImage] = useState(),
+    [picker, showPicker] = useState(false),
+    [progress, setProgress] = useState(''),
     [clear, askClear] = useState(false)
   const box = useRef(),
     scroll = useRef(),
@@ -126,7 +137,10 @@ export default function Assistant({
     const el = scroll.current
     if (el) {
       const last = el.lastElementChild
-      el.scrollTop = last && last.offsetHeight > el.clientHeight ? last.offsetTop : el.scrollHeight
+      el.scrollTop =
+        last && last.offsetHeight > el.clientHeight
+          ? el.scrollTop + last.getBoundingClientRect().top - el.getBoundingClientRect().top - 8
+          : el.scrollHeight
     }
   }, [open, busy, chat.length])
   useLayoutEffect(() => {
@@ -146,6 +160,51 @@ export default function Assistant({
     diagnose: () => send('请检查最新编译日志，定位首个错误的原因并提出能直接采纳的最小修复。'),
   }
   const modelLabel = agent?.label || 'AI 助手'
+  async function run(mode, query) {
+    if (busy || controller.current) return
+    showPicker(false)
+    if (mode === 'repair') pausePreview()
+    const c = (controller.current = new AbortController())
+    const [name, , , stage] = workflows[mode]
+    const summarize = !!agent?.available && mode !== 'audit'
+    setBusy(true)
+    setProgress(stage + '…')
+    expand(true)
+    enlarge(true)
+    if (query && !image && question.trim() === query) setQ('')
+    push({ role: 'user', content: query || name, context: query ? name : '当前项目' })
+    let report, toolResult
+    const output = (content, edits = [], label = name) =>
+      push({ role: 'assistant', label, content, edits, report })
+    try {
+      const current = await store.flush()
+      const scope = { id: p.id, revision: current.rev, provider: agent?.provider, model: agent?.model }
+      const { token, ...data } = await api('research', { ...scope, mode, query, summarize }, c.signal)
+      toolResult = data.answer
+      report = { mode, query, sources: data.sources, warnings: data.warnings }
+      if (!token) return output(data.answer)
+      setProgress(
+        (query ? '已取得 ' + report.sources.length + ' 条来源，' : '检查完成，') +
+          modelLabel +
+          ' 正在' +
+          (mode === 'repair' ? '分析编译错误' : mode === 'review' ? '审阅文稿' : '整理证据') +
+          '…',
+      )
+      const r = await api('agent', { ...scope, workflow: token, active, question: name }, c.signal)
+      const content = query ? r.answer : r.answer + '\n\n---\n\n' + data.answer
+      output(content, r.edits, name + ' · ' + modelLabel)
+    } catch (e) {
+      const reason = c.signal.aborted ? '已停止工作流。' : e.message
+      if (report) {
+        report.warnings.push(reason)
+        output(toolResult)
+      } else push({ role: 'assistant', label: name, error: true, content: reason })
+    } finally {
+      setBusy(false)
+      setProgress('')
+      controller.current = null
+    }
+  }
   async function send(q) {
     if (busy || (!q.trim() && !image)) return
     if (!agent?.available) {
@@ -180,7 +239,15 @@ export default function Assistant({
           history: chat
             .filter((m) => !m.error)
             .slice(-10)
-            .map(({ role, content }) => ({ role, content })),
+            .map(({ role, content, report }) => ({
+              role,
+              content:
+                validReport(report) && report.sources.length
+                  ? report.sources.map((s, i) => '[' + (i + 1) + '] ' + s.title.slice(0, 100)).join('\n') +
+                    '\n' +
+                    content
+                  : content,
+            })),
           image: img,
         },
         c.signal,
@@ -265,6 +332,15 @@ export default function Assistant({
         <Icon title="模型设置" onClick={configure} disabled={busy}>
           <SlidersHorizontal />
         </Icon>
+        <button
+          className="workflowButton"
+          disabled={busy}
+          onClick={() => showPicker(true)}
+          title="助手工作流"
+        >
+          <Workflow />
+          工作流
+        </button>
         <span className="spacer" />
         {!open ? (
           <>
@@ -341,17 +417,41 @@ export default function Assistant({
                     <Logo />
                     {m.label || modelLabel}
                     <span className="spacer" />
+                    {validReport(m.report) && <SaveReport message={m} />}
                     <Copied text={m.content} />
                   </div>
                   <Markdown
                     skipHtml
+                    remarkPlugins={validReport(m.report) && m.report.sources.length ? [sourceNumbers] : []}
                     components={{
-                      a: (props) => <a {...props} target="_blank" rel="noopener noreferrer" />,
+                      a: validReport(m.report)
+                        ? SourceLink
+                        : ({ href, children }) => (
+                            <a href={href} target="_blank" rel="noopener noreferrer">
+                              {children}
+                            </a>
+                          ),
+                      code: ({ children, className }) => {
+                        const pos =
+                          ['review', 'audit'].includes(m.report?.mode) && typeof children === 'string'
+                            ? children.match(/^(.+):(\d+)$/)
+                            : null
+                        if (pos && typeof p.files[pos[1]] === 'string')
+                          return (
+                            <button className="auditJump" onClick={() => jump(pos[1], Number(pos[2]))}>
+                              {children}
+                            </button>
+                          )
+                        return <code className={className}>{children}</code>
+                      },
                       img: () => null,
                     }}
                   >
                     {m.content}
                   </Markdown>
+                  {validReport(m.report) && (
+                    <Sources report={m.report} store={store} notify={notify} busy={busy} />
+                  )}
                   {m.edits?.map((e, j) => (
                     <Patch key={j} edit={e} update={(a) => apply(i, j, a)} />
                   ))}
@@ -362,7 +462,7 @@ export default function Assistant({
           {busy && (
             <div className="thinking row">
               <LoaderCircle className="spin" />
-              {modelLabel} 正在阅读项目…
+              <span role="status">{progress || modelLabel + ' 正在阅读项目…'}</span>
             </div>
           )}
         </div>
@@ -413,6 +513,19 @@ export default function Assistant({
           <Icon title="附加图片或公式截图" onClick={() => upload.current.click()}>
             <Plus />
           </Icon>
+          <button
+            className="webQuick"
+            disabled={busy || !!image}
+            title="联网搜索 · 仅发送输入框中的检索词"
+            onClick={() => {
+              const query = question.replace(/\s+/g, ' ').trim()
+              if (!query || query.length > 200) showPicker(true)
+              else run('web', query)
+            }}
+          >
+            <Globe2 />
+            联网搜索
+          </button>
           <span
             className={'attn ' + (selection ? 'selected' : '')}
             title="发送时包含项目文本、当前选区与近期对话"
@@ -432,6 +545,16 @@ export default function Assistant({
           </Icon>
         </div>
       </div>
+      {picker && (
+        <WorkflowPicker
+          p={p}
+          question={question}
+          selection={selection}
+          agent={agent}
+          close={() => showPicker(false)}
+          run={run}
+        />
+      )}
       {clear && (
         <Prompt
           title="清空项目对话？"

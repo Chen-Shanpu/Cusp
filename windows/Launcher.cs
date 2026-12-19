@@ -13,9 +13,9 @@ using System.Drawing;
 [assembly: AssemblyTitle("Cusp")]
 [assembly: AssemblyDescription("Cusp · LaTeX 写作工作台")]
 [assembly: AssemblyProduct("Cusp Desktop")]
-[assembly: AssemblyVersion("2.1.0.0")]
-[assembly: AssemblyFileVersion("2.1.0.0")]
-[assembly: AssemblyInformationalVersion("2.1.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
+[assembly: AssemblyFileVersion("2.2.0.0")]
+[assembly: AssemblyInformationalVersion("2.2.0")]
 internal static class Program {
     [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool SetDllDirectory(string folder);
     [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr window);
@@ -33,7 +33,7 @@ internal static class Program {
         using(var txt=new StreamReader(self.GetManifestResourceStream("files.sha256")))list=txt.ReadToEnd();
         string version;
         using(var sha=SHA256.Create())version=Hex(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(list))).Substring(0,20);
-        string folder=Path.GetFullPath(Path.Combine(home,"runtime","2.1.0-"+version));
+        string folder=Path.GetFullPath(Path.Combine(home,"runtime","2.2.0-"+version));
         Directory.CreateDirectory(folder);
         using(var res=self.GetManifestResourceStream("bundle.zip"))
         using(var z=new ZipArchive(res,ZipArchiveMode.Read)){

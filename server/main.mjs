@@ -1,4 +1,5 @@
 import http from 'node:http'
+import { setTimeout as delay } from 'node:timers/promises'
 import fs from 'node:fs'
 import path from 'node:path'
 import { isIP } from 'node:net'
@@ -12,6 +13,7 @@ import { createAuth } from './auth.mjs'
 import { compileIsolated, compilerHealthy } from './isolated.mjs'
 import { compile } from './compiler.mjs'
 import { search } from './search.mjs'
+import { collect, take, workflowRequest, finish } from './workflows.mjs'
 
 const projects = openProjects(root, { local })
 const auth = createAuth({ root, secret, local })
@@ -127,7 +129,14 @@ async function api(action, b, uid, signal) {
     }
     case 'compile': {
       bound('compile:' + uid, 24)
+      // A cancelled preview may still be releasing its TeX process when
+      // a new project opens or a diagnostic build starts. Wait before
+      // loading any files, and re-check the revision after the wait.
+      const deadline = Date.now() + (b.revision === undefined ? 12000 : 45000)
+      while (locks.has('tex:' + uid) && Date.now() < deadline) await delay(150, undefined, { signal })
+      if (locks.has('tex:' + uid)) fail('预览仍在编译，请等编译结束后再试。', 429)
       const p = store.read(b.id)
+      if (b.revision !== undefined && b.revision !== p.rev) fail('项目已更新，请重新运行编译修复。', 409)
       const hash = createHash('sha256')
         .update(JSON.stringify([p.main, p.engine, p.files]))
         .digest('hex')
@@ -158,6 +167,33 @@ async function api(action, b, uid, signal) {
         return obj
       })
     }
+    case 'research': {
+      bound('research:' + uid, 12)
+      if (!local) bound('research-hour:' + uid, 90, 3600000)
+      return exclusive('ai:' + uid, async () => {
+        const p = store.read(b.id)
+        if (b.revision !== p.rev) fail('项目已更新，请刷新后重试。', 409)
+        const scope = { uid, id: p.id, revision: p.rev, provider: b.provider, model: b.model }
+        const summarize = b.summarize === true && b.mode !== 'audit'
+        let live = false
+        if (summarize) {
+          const status = await providerCall(() => providers.status(uid))
+          if (status.provider !== b.provider || status.model !== b.model)
+            fail('模型已切换，请刷新后重试。', 409)
+          live = local && status.available && status.provider === 'codex'
+        }
+        return collect({
+          scope,
+          mode: b.mode,
+          query: b.query,
+          files: p.files,
+          compile: () => api('compile', { id: p.id, force: true, revision: p.rev }, uid, signal),
+          live,
+          signal,
+          summarize,
+        })
+      })
+    }
     case 'agent': {
       bound('ask:' + uid, 10)
       if (!local) bound('hour:' + uid, 100, 3600000)
@@ -181,6 +217,16 @@ async function api(action, b, uid, signal) {
         const image = b.image ? { ext: b.image.ext, data: Buffer.from(b.image.data, 'base64') } : undefined
         if (image?.data.length > 10 * MB) fail('图片超过 10 MB')
         const texts = Object.fromEntries(Object.entries(p.files).filter(([, t]) => typeof t === 'string'))
+        if (b.workflow !== undefined) {
+          const report = take(
+            { uid, id: p.id, revision: p.rev, provider: status.provider, model: status.model },
+            b.workflow,
+          )
+          const files = ['repair', 'review'].includes(report.mode) ? store.unpack(texts) : {}
+          const request = workflowRequest(report, files, b.active, signal)
+          const result = await providerCall(() => providers.ask(uid, request))
+          return finish(report, result)
+        }
         return providerCall(() =>
           providers.ask(uid, {
             files: store.unpack(texts),

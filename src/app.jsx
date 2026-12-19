@@ -720,6 +720,7 @@ function App({ session, load }) {
             )}
             <div className="aiWrap" hidden={!display}>
               <Assistant
+                pausePreview={() => clearTimeout(autoTimer.current)}
                 store={store}
                 p={p}
                 active={src}

@@ -63,9 +63,11 @@ lucide-react/dist/esm/icons/archive.js:
 lucide-react/dist/esm/icons/arrow-left.js:
 lucide-react/dist/esm/icons/arrow-right-to-line.js:
 lucide-react/dist/esm/icons/arrow-right.js:
+lucide-react/dist/esm/icons/arrow-up-right.js:
 lucide-react/dist/esm/icons/arrow-up.js:
 lucide-react/dist/esm/icons/bold.js:
 lucide-react/dist/esm/icons/book-open.js:
+lucide-react/dist/esm/icons/book-plus.js:
 lucide-react/dist/esm/icons/check-check.js:
 lucide-react/dist/esm/icons/check.js:
 lucide-react/dist/esm/icons/chevron-down.js:
@@ -73,9 +75,11 @@ lucide-react/dist/esm/icons/chevron-right.js:
 lucide-react/dist/esm/icons/chevron-up.js:
 lucide-react/dist/esm/icons/circle-alert.js:
 lucide-react/dist/esm/icons/circle-check.js:
+lucide-react/dist/esm/icons/clipboard-check.js:
 lucide-react/dist/esm/icons/cloud.js:
 lucide-react/dist/esm/icons/copy.js:
 lucide-react/dist/esm/icons/download.js:
+lucide-react/dist/esm/icons/earth.js:
 lucide-react/dist/esm/icons/ellipsis.js:
 lucide-react/dist/esm/icons/expand.js:
 lucide-react/dist/esm/icons/external-link.js:
@@ -96,6 +100,7 @@ lucide-react/dist/esm/icons/image.js:
 lucide-react/dist/esm/icons/italic.js:
 lucide-react/dist/esm/icons/key-round.js:
 lucide-react/dist/esm/icons/lightbulb.js:
+lucide-react/dist/esm/icons/list-checks.js:
 lucide-react/dist/esm/icons/loader-circle.js:
 lucide-react/dist/esm/icons/log-out.js:
 lucide-react/dist/esm/icons/maximize.js:
@@ -116,6 +121,7 @@ lucide-react/dist/esm/icons/quote.js:
 lucide-react/dist/esm/icons/redo-2.js:
 lucide-react/dist/esm/icons/rotate-ccw.js:
 lucide-react/dist/esm/icons/scan-line.js:
+lucide-react/dist/esm/icons/scan-search.js:
 lucide-react/dist/esm/icons/search.js:
 lucide-react/dist/esm/icons/settings-2.js:
 lucide-react/dist/esm/icons/shield-check.js:
@@ -131,6 +137,8 @@ lucide-react/dist/esm/icons/undo-2.js:
 lucide-react/dist/esm/icons/upload.js:
 lucide-react/dist/esm/icons/user-plus.js:
 lucide-react/dist/esm/icons/users-round.js:
+lucide-react/dist/esm/icons/workflow.js:
+lucide-react/dist/esm/icons/wrench.js:
 lucide-react/dist/esm/icons/x.js:
 lucide-react/dist/esm/lucide-react.js:
   /**

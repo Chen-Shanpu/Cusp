@@ -16,6 +16,18 @@
 
 桌面版和本地浏览器版使用电脑上的 TeX 环境。Windows 推荐安装 [MiKTeX](https://miktex.org/download)，中文论文优先选择 XeLaTeX。仅在本机编译可信项目，请勿把个人版端口公开到互联网。已有旧版数据时，先阅读[升级和备份说明](GUIDE.md)。
 
+## 2.2 · 让助手查资料和检查稿件
+
+选中研究主题，在编辑器底部打开 **工作流 → 一键调研**。Cusp 会同时检索论文和网页，合并重复结果，再让所选模型给出带来源编号的报告。点编号能追溯到摘要和原文。还可导出 Markdown，或将带 DOI 的论文批量加入 BibTeX 文献库。
+
+![Cusp 的六项助手工作流](docs/workflows.png)
+
+- **联网搜索、文献综述** 支持直接输入检索词。本机选择已登录的 Codex 可启用实时网页搜索。其他配置默认使用维基百科和维基数据，也可接入 Tavily。论文检索覆盖 Crossref、Europe PMC 和 DataCite 的 arXiv 记录。
+- **引用体检、模拟审稿、编译修复** 可以定位引用错误、评估论证或使用实际编译诊断提出补丁。没有 AI 密钥也能检查引用和获取公开检索结果。
+- 联网任务发送检索词，请先核对选区和标题。报告基于题录、摘要和搜索片段，引用前请核对原文。[操作与隐私说明](GUIDE.md#助手工作流)
+
+工作流设计参考了 [PaperQA](https://github.com/Future-House/paper-qa) 的检索、收集证据与回答流程，以及 [Open Deep Research](https://github.com/langchain-ai/open_deep_research) 的模型与检索工具分离思路。Cusp 以 Node.js 实现这些步骤，桌面版无需另装 Python 或运行研究服务。
+
 ## 写作与校对
 
 - **双向定位**　按 `Ctrl+Enter` 编译，按 `Ctrl+Shift+Enter` 在 PDF 中定位当前源码。双击 PDF 正文即可跳回源码。

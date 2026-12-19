@@ -1,0 +1,301 @@
+.workflowButton,
+.webQuick {
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--accent);
+  gap: 5px;
+}
+.workflowButton {
+  background: var(--tint);
+  font-weight: 560;
+}
+.webQuick {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.workflowButton svg,
+.webQuick svg,
+.sources svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+.composer .attn {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.composer .send {
+  flex-shrink: 0;
+}
+.flowHeading,
+.topic,
+.sourceHeading,
+.bibActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.flowHeading strong {
+  color: var(--text);
+  font-weight: 570;
+}
+.flowHeading span,
+.flowOption small,
+.sourceHeading small,
+.sources small,
+.workflowPicker p {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 420;
+  line-height: 1.6;
+}
+.flowHeading span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+.workflowPicker p {
+  margin: 10px 0 0;
+}
+.flowHeading:not(:first-child) {
+  margin: 18px 0 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+.topic {
+  margin: 10px 0;
+  background: var(--editor);
+  color: var(--muted);
+  border: 1px solid var(--edge);
+  padding: 0 12px;
+  border-radius: 9px;
+}
+.topic:focus-within {
+  border-color: var(--accent);
+}
+.topic input {
+  color: var(--text);
+  border: none;
+  background: transparent;
+  padding: 11px 0;
+  outline: none;
+  box-shadow: none;
+  width: 100%;
+  min-width: 0;
+}
+.flowGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.flowOption {
+  padding: 13px;
+  gap: 12px;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  white-space: normal;
+}
+.flowOption > svg.lucide {
+  color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+.flowOption > svg.lucide:last-child {
+  margin-left: auto;
+  width: 16px;
+  opacity: 0;
+}
+.flowOption:hover > svg.lucide:last-child,
+.flowOption.research > svg.lucide:last-child {
+  opacity: 1;
+}
+.flowOption strong {
+  display: block;
+  font-weight: 570;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.flowOption small {
+  display: block;
+}
+.flowOption.research {
+  grid-column: 1/-1;
+  background: var(--mint);
+  border-color: transparent;
+  color: var(--on);
+  padding: 15px;
+}
+.flowOption.research:hover {
+  filter: brightness(1.1);
+}
+.flowOption.research strong,
+.flowOption.research small,
+.flowOption.research > svg.lucide {
+  color: inherit;
+}
+.flowOption.research small {
+  opacity: 0.88;
+}
+.projectChecks {
+  grid-template-columns: repeat(3, 1fr);
+}
+.projectChecks .flowOption {
+  display: block;
+  position: relative;
+}
+.projectChecks strong {
+  margin-top: 8px;
+}
+.projectChecks .flowOption > svg:last-child {
+  position: absolute;
+  right: 12px;
+  top: 14px;
+}
+.sources {
+  margin: 16px 0 8px;
+  border-top: 1px solid var(--edge);
+}
+.sourceHeading {
+  padding: 12px 0 5px;
+}
+.bibActions {
+  padding: 4px 0 8px;
+  color: var(--accent);
+}
+.bibActions select {
+  width: auto;
+  max-width: 55%;
+  padding: 4px 7px;
+  font-size: 12px;
+}
+.sourceEntry {
+  display: flex;
+  gap: 9px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.sourceEntry > span {
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--tint);
+  min-width: 21px;
+  text-align: center;
+  height: 21px;
+  line-height: 21px;
+}
+.sourceEntry a {
+  font-weight: 550;
+  text-decoration: none;
+}
+.sourceEntry a:hover {
+  text-decoration: underline;
+}
+.sourceEntry a svg,
+.sourceTools small svg {
+  vertical-align: middle;
+}
+.sourceEntry small {
+  display: block;
+  margin-top: 4px;
+}
+.sourceEntry summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.sourceEntry details[open] summary svg {
+  transform: rotate(180deg);
+}
+.sourceTools {
+  float: right;
+  margin-left: 8px;
+  color: var(--accent);
+}
+article.assistant .workflowNote {
+  font-size: 12px;
+  color: var(--gold);
+  margin: 6px 0;
+}
+article.assistant .sourceMark,
+article.assistant .auditJump {
+  color: var(--accent);
+  padding: 0 4px;
+  background: var(--tint);
+  vertical-align: baseline;
+}
+article.assistant h2,
+article.assistant h3 {
+  margin: 14px 0 8px;
+}
+article.assistant h2 {
+  font-size: 16px;
+}
+article.assistant ul,
+article.assistant ol {
+  padding-inline-start: 1.65em;
+}
+@container (max-width:570px) {
+  .assistantBar .quick:nth-last-of-type(3) {
+    display: none;
+  }
+}
+@container (max-width:500px) {
+  .assistantBar .quick:first-of-type,
+  .assistantBar .quick:nth-last-of-type(4) {
+    display: none;
+  }
+}
+@container (max-width:430px) {
+  .assistantBar .quick,
+  .composer kbd {
+    display: none;
+  }
+  .assistantBar .agent {
+    max-width: 115px;
+    overflow: hidden;
+  }
+}
+@container (max-width:360px) {
+  .assistantBar .icon {
+    padding: 4px;
+    margin: 0;
+  }
+  .assistantBar .agent {
+    max-width: 86px;
+  }
+  .assistantBar .workflowButton svg,
+  .agent .codex {
+    display: none;
+  }
+}
+@media (max-width: 570px) {
+  .flowGrid,
+  .projectChecks {
+    grid-template-columns: 1fr;
+  }
+  .projectChecks .flowOption {
+    display: flex;
+  }
+  .projectChecks strong {
+    margin-top: 0;
+  }
+  .projectChecks .flowOption > svg:last-child {
+    position: static;
+  }
+  .flowOption {
+    padding: 10px;
+  }
+  .flowHeading span {
+    max-width: 50%;
+  }
+}

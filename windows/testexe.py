@@ -53,6 +53,7 @@ def attach(sp,proc):
         if pp:
             p=pp[0];p.set_default_timeout(13000)
             p.on('pageerror',lambda e:print('ERROR',e))
+            p.on('response',lambda r:print('Compile HTTP',r.status) if r.url.endswith('/api/compile') else None)
             p.wait_for_selector('input[type=password],.cm-content')
             print('WEBVIEW READY',p.title(),p.url)
             return b,p
@@ -149,6 +150,22 @@ with sync_playwright() as s:
         p.wait_for_selector('.pdfPage canvas')
         p.locator('.dot.online').wait_for(timeout=18000)
         print('PDF and Codex ready')
+        title(p,'助手工作流').click()
+        assert p.locator('button.flowOption').count()==6
+        p.locator('button.flowOption.audit').click()
+        p.locator('article.assistant').filter(has_text='已扫描').wait_for()
+        print('Workflow: local audit passed')
+        if os.environ.get('CUSP_TEST_RESEARCH')=='1':
+            title(p,'助手工作流').click()
+            p.locator('.topic input').fill('arXiv:1706.03762')
+            p.locator('button.flowOption.literature').click()
+            p.locator('.sourceEntry').first.wait_for(timeout=255000)
+            assert 'attention is all you need' in p.locator('.sourceEntry').first.inner_text().lower()
+            p.locator('.sourceMark').first.click()
+            p.locator('.bibActions button').click()
+            p.locator('.sourceTools small').first.wait_for()
+            print('Workflow: live arXiv, Codex synthesis, source link and BibTeX import passed')
+        title(p,'收起对话').click()
         title(p,'模型设置').click()
         print(p.locator('.providerBox option').all_inner_texts())
         title(p,'关闭').click()
